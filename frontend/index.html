@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroChat AI | Next-Generation Conversational Assistant</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Experience the future of AI conversations with NeuroChat - advanced chatbot with voice recognition, file uploads, and multilingual support">
+    <meta name="keywords" content="AI chatbot, voice assistant, file upload, neural network, conversational AI">
+    <meta name="author" content="NeuroChat Team">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="NeuroChat AI | Next-Generation Conversational Assistant">
+    <meta property="og:description" content="Advanced AI-powered chatbot with voice recognition, file processing, and intelligent conversations">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://example.com/neurochat-preview.jpg">
+    <meta property="og:url" content="https://neurochat.example.com">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NeuroChat AI Assistant">
+    <meta name="twitter:description" content="Experience next-generation AI conversations with voice and file support">
+    <meta name="twitter:image" content="https://example.com/neurochat-twitter-preview.jpg">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="NeuroChat">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NeuroChat AI Assistant",
+      "description": "Advanced AI-powered conversational chatbot with voice recognition and file processing capabilities",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Voice Recognition",
+        "File Uploads",
+        "Multilingual Support",
+        "Text-to-Speech",
+        "AI Conversations"
+      ]
+    }
+    </script>
+    
+    <style>
+      /* Critical CSS - Loads before React */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        height: 100vh;
+        overflow: hidden;
+        color: white;
+      }
+      
+      #loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+      
+      .loading-content {
+        text-align: center;
+        animation: fadeInUp 1s ease-out;
+      }
+      
+      .loading-spinner {
+        width: 60px;
+        height: 60px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+        margin: 0 auto 20px;
+      }
+      
+      .loading-text {
+        color: white;
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      
+      .loading-subtext {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 16px;
+        max-width: 400px;
+        line-height: 1.5;
+      }
+      
+      .feature-dots {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+      }
+      
+      .feature-dot {
+        width: 12px;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: pulse 2s infinite ease-in-out;
+      }
+      
+      .feature-dot:nth-child(2) { animation-delay: 0.4s; }
+      .feature-dot:nth-child(3) { animation-delay: 0.8s; }
+      .feature-dot:nth-child(4) { animation-delay: 1.2s; }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.6; }
+        50% { transform: scale(1.2); opacity: 1; }
+      }
+      
+      /* Hide loading screen when React loads */
+      .loaded #loading {
+        opacity: 0;
+        pointer-events: none;
+      }
+      
+      #root {
+        width: 100%;
+        height: 100vh;
+      }
+      
+      /* Performance optimizations */
+      .loading-content {
+        will-change: transform, opacity;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Premium Loading Screen -->
+    <div id="loading">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Initializing NeuroChat AI</div>
+        <div class="loading-subtext">Loading advanced neural networks and voice processing capabilities...</div>
+        <div class="feature-dots">
+          <div class="feature-dot"></div>
+          <div class="feature-dot"></div>
+          <div class="feature-dot"></div>
+          <div class="feature-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- React Root -->
+    <div id="root"></div>
+    
+    <!-- Performance Monitoring -->
+    <script>
+      // Track performance metrics
+      window.addEventListener('load', function() {
+        // Measure loading time
+        const loadTime = performance.now();
+        console.log('🔄 App loaded in:', loadTime.toFixed(2), 'ms');
+        
+        // Hide loading screen
+        setTimeout(() => {
+          document.body.classList.add('loaded');
+          console.log('✅ Loading screen hidden');
+        }, 500);
+        
+        // Send performance metrics (optional)
+        const perfData = {
+          loadTime: loadTime,
+          userAgent: navigator.userAgent,
+          language: navigator.language,
+          deviceMemory: navigator.deviceMemory || 'unknown',
+          connection: navigator.connection ? navigator.connection.effectiveType : 'unknown'
+        };
+        console.log('📊 Performance data:', perfData);
+      });
+
+      // Error tracking
+      window.addEventListener('error', function(e) {
+        console.error('❌ Global error:', e.error);
+        // Send to error tracking service
+      });
+
+      // Service Worker registration for PWA
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js')
+            .then(function(registration) {
+              console.log('📱 Service Worker registered:', registration);
+            })
+            .catch(function(registrationError) {
+              console.log('❌ Service Worker registration failed:', registrationError);
+            });
+        });
+      }
+
+      // Detect preferred color scheme
+      const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+      if (prefersDarkScheme.matches) {
+        document.documentElement.classList.add('dark');
+        console.log('🌙 Dark mode detected');
+      }
+
+      // Network status monitoring
+      if (navigator.connection) {
+        navigator.connection.addEventListener('change', function() {
+          console.log('📶 Connection changed:', navigator.connection.effectiveType);
+        });
+      }
+    </script>
+
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Fallback for non-JS users -->
+    <noscript>
+      <style>
+        #loading { display: none; }
+        #root {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          padding: 20px;
+          text-align: center;
+        }
+      </style>
+      <div id="root">
+        <div style="max-width: 500px;">
+          <h1 style="font-size: 28px; margin-bottom: 20px; color: white;">JavaScript Required</h1>
+          <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 20px; line-height: 1.6;">
+            NeuroChat AI requires JavaScript to function. Please enable JavaScript in your browser settings to experience the full capabilities of our advanced conversational assistant.
+          </p>
+          <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2);">
+            <h2 style="font-size: 18px; margin-bottom: 15px; color: white;">Features you'll miss:</h2>
+            <ul style="text-align: left; color: rgba(255, 255, 255, 0.8); line-height: 1.8;">
+              <li>🎤 Voice recognition and commands</li>
+              <li>📁 File upload and processing</li>
+              <li>🔊 Text-to-speech responses</li>
+              <li>🤖 AI-powered conversations</li>
+              <li>🌐 Real-time communication</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </noscript>
+  </body>
+</html>
